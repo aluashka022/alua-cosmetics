@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наборы - Self Care Club</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sets-hero {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            padding: 100px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .sets-hero::after {
+            content: '✨';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.15;
+            bottom: 20px;
+            left: 15%;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.2); }
+        }
+
+        .sets-hero h1 {
+            font-size: 56px;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            animation: bounceIn 1s ease;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .sets-hero p {
+            font-size: 20px;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .sets-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .sets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .set-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .set-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+
+        .set-card:hover::before {
+            left: 100%;
+        }
+
+        .set-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(255, 152, 0, 0.25);
+        }
+
+        .set-image {
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .set-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .set-card:hover .set-image img {
+            transform: scale(1.2) rotate(2deg);
+        }
+
+        .set-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .set-content {
+            padding: 35px;
+        }
+
+        .set-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .set-card:hover .set-title {
+            color: #FF8E53;
+        }
+
+        .set-description {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            min-height: 80px;
+        }
+
+        .set-items {
+            margin: 20px 0;
+            padding: 20px;
+            background: #FFF8F0;
+            border-radius: 15px;
+        }
+
+        .set-items h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FF8E53;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .set-items ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .set-items li {
+            font-size: 14px;
+            color: var(--text-dark);
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .set-items li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .set-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 25px;
+            border-top: 2px solid #FFE0B2;
+        }
+
+        .set-price-box {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .set-old-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .set-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #FF8E53;
+            line-height: 1;
+        }
+
+        .set-savings {
+            font-size: 13px;
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .set-buy-btn {
+            padding: 16px 35px;
+            background: linear-gradient(135deg, #FF8E53 0%, #FF6B6B 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .set-buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .set-card {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .set-card:nth-child(1) { animation-delay: 0.2s; }
+        .set-card:nth-child(2) { animation-delay: 0.4s; }
+        .set-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .sets-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="img/Group 1.png" alt="Self Care Club Logo">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="face.html">Декоротивная Косметика</a></li>
+                    <li><a href="body.html">Уход для тела</a></li>
+                    <li><a href="sets.html" class="active">Наборы</a></li>
+                    <li><a href="index.html">Главная</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <button class="icon-btn search-btn">
+                        <span>🔍</span>
+                    </button>
+                    <button class="icon-btn account-btn">
+                        <span>👤</span>
+                    </button>
+                    <button class="icon-btn cart-btn">
+                        <span>🛒</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="sets-hero">
+        <div class="container">
+            <h1>Эксклюзивные наборы</h1>
+            <p>Готовые решения для комплексного ухода. Экономьте до 30% при покупке наборов. Идеальный подарок для себя и близких!</p>
+        </div>
+    </section>
+
+    <div class="sets-container">
+        <div class="sets-grid">
+            <div class="set-card">
+                <div class="set-image">
+                    <span class="set-badge">Экономия 1200₽</span>
+                    <img src="img/22a39349-51aa-453d-bbb8-df8eb1bf802d.jpg" alt="Набор для ухода за лицом">
+                </div>
+                <div class="set-content">
+                    <h2 class="set-title">Полный уход за лицом</h2>
+                    <p class="set-description">
+                        Комплексный набор для ежедневного ухода за кожей лица. Подходит для всех типов кожи. Результат виден уже через 2 недели использования.
+                    </p>
+                    
+                    <div class="set-items">
+                        <h4>В набор входит:</h4>
+                        <ul>
+                            <li>Очищающая пенка 150 мл</li>
+                            <li>Тоник с гиалуроновой кислотой 200 мл</li>
+                            <li>Витамин C сыворотка 30 мл</li>
+                            <li>Увлажняющий крем 50 мл</li>
+                            <li>Ночная маска 75 мл</li>
+                        </ul>
+                    </div>
+
+                    <div class="set-footer">
+                        <div class="set-price-box">
+                            <span class="set-old-price">43.000 тг</span>
+                            <span class="set-price">35.000 тг</span>
+                            <span class="set-savings">Вы экономите 8.000 тг</span>
+                        </div>
+                        <button class="set-buy-btn">Купить набор</button>
+                    </div>
+                </div>
+            </div>
+            <div class="set-card">
+                <div class="set-image">
+                    <span class="set-badge">Экономия 950₽</span>
+                    <img src="img/ad51369e-2130-4fd0-ad95-2944a2986e27.jpg" alt="Набор для ухода за телом">
+                </div>
+                <div class="set-content">
+                    <h2 class="set-title">Spa-уход для тела</h2>
+                    <p class="set-description">
+                        Превратите свою ванную в роскошный спа-салон. Натуральные ингредиенты для глубокого питания и увлажнения кожи тела.
+                    </p>
+                    
+                    <div class="set-items">
+                        <h4>В набор входит:</h4>
+                        <ul>
+                            <li>Кофейный скраб 250 гр</li>
+                            <li>Масло ши для тела 200 мл</li>
+                            <li>Молочко для тела 300 мл</li>
+                            <li>Аргановое масло 100 мл</li>
+                            <li>Мочалка из люфы</li>
+                        </ul>
+                    </div>
+
+                    <div class="set-footer">
+                        <div class="set-price-box">
+                            <span class="set-old-price">52.000 тг</span>
+                            <span class="set-price">45.000 тг</span>
+                            <span class="set-savings">Вы экономите 7.000 тг</span>
+                        </div>
+                        <button class="set-buy-btn">Купить набор</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="set-card">
+                <div class="set-image">
+                    <span class="set-badge">Экономия 2100₽</span>
+                    <img src="img/467e398e-4d0f-4fa4-906d-e4dd433f4e28.jpg" alt="Премиум набор">
+                </div>
+                <div class="set-content">
+                    <h2 class="set-title">Premium комплект</h2>
+                    <p class="set-description">
+                        Максимальный уход для лица и тела. Премиальная косметика с активными компонентами. Роскошный подарок для тех, кто ценит качество.
+                    </p>
+                    
+                    <div class="set-items">
+                        <h4>В набор входит:</h4>
+                        <ul>
+                            <li>Ретинол сыворотка 30 мл</li>
+                            <li>Крем с пептидами 50 мл</li>
+                            <li>Золотая маска для лица 100 мл</li>
+                            <li>Скраб для тела 300 гр</li>
+                            <li>Масло розы для тела 150 мл</li>
+                            <li>Подарочная упаковка</li>
+                        </ul>
+                    </div>
+
+                    <div class="set-footer">
+                        <div class="set-price-box">
+                            <span class="set-old-price">45.000 тг</span>
+                            <span class="set-price">30.000 тг</span>
+                            <span class="set-savings">Вы экономите 15.000 тг</span>
+                        </div>
+                        <button class="set-buy-btn">Купить набор</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="img/Group 1.png" alt="Self Care Club">
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>УХОД ДЛЯ ЛИЦА</h4>
+                        <ul>
+                            <li><a href="face-care.html">Для проблемной</a></li>
+                            <li><a href="face-care.html">Для нормальной</a></li>
+                            <li><a href="face-care.html">Для сухой</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>УХОД ДЛЯ ТЕЛА</h4>
+                        <ul>
+                            <li><a href="body-care.html">Крема</a></li>
+                            <li><a href="body-care.html">Масла</a></li>
+                            <li><a href="body-care.html">Скрабы</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>НАБОРЫ</h4>
+                        <ul>
+                            <li><a href="sets.html">Для лица</a></li>
+                            <li><a href="sets.html">Для тела</a></li>
+                            <li><a href="sets.html">Премиум</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

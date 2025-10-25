@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уход для лица - Self Care Club</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .face-care-hero {
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFF0F0 100%);
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .face-care-hero h1 {
+            font-size: 48px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .face-care-hero p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .face-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .face-product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .face-product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(232, 154, 157, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .face-product-card:hover::before {
+            left: 100%;
+        }
+
+        .face-product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(232, 154, 157, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .badge-bestseller {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .badge-organic {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .face-product-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .face-product-card:nth-child(1) { animation-delay: 0.1s; }
+        .face-product-card:nth-child(2) { animation-delay: 0.2s; }
+        .face-product-card:nth-child(3) { animation-delay: 0.3s; }
+        .face-product-card:nth-child(4) { animation-delay: 0.4s; }
+        .face-product-card:nth-child(5) { animation-delay: 0.5s; }
+        .face-product-card:nth-child(6) { animation-delay: 0.6s; }
+        .face-product-card:nth-child(7) { animation-delay: 0.7s; }
+        .face-product-card:nth-child(8) { animation-delay: 0.8s; }
+        .face-product-card:nth-child(9) { animation-delay: 0.9s; }
+        .face-product-card:nth-child(10) { animation-delay: 1s; }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            color: #FFD700;
+            font-size: 14px;
+        }
+
+        .reviews-count {
+            color: var(--text-light);
+            font-size: 12px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="img/Group 1.png" alt="Self Care Club Logo">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="face.html" class="active">Декоротивная Косметика</a></li>
+                    <li><a href="body.html">Уход для тела</a></li>
+                    <li><a href="sets.html">Наборы</a></li>
+                    <li><a href="index.html">Главная</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <button class="icon-btn search-btn">
+                        <span>🔍</span>
+                    </button>
+                    <button class="icon-btn account-btn">
+                        <span>👤</span>
+                    </button>
+                    <button class="icon-btn cart-btn">
+                        <span>🛒</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="face-care-hero">
+        <div class="container">
+            <h1>Декоротивная Косметика</h1>
+            <p>Откройте для себя роскошные средства по уходу за кожей лица. Натуральные ингредиенты для сияющей и здоровой кожи.</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="face-products-grid">
+                <div class="face-product-card">
+                    <span class="product-badge badge-new">New</span>
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/4de76169-d6ab-418b-8868-608b83fb1244.jpg" alt="Vitamin C Serum">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Тональный Крем Nars</h3>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(245)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">12.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="face-product-card">
+                    <span class="product-badge badge-bestseller">Bestseller</span>
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/5671f848-33b5-4c2b-8c13-5f38ef2cff3b.jpg" alt="Hyaluronic Acid">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Блеск Rhode</h3>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(532)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">9.800 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="face-product-card">
+                    <span class="product-badge badge-organic">Organic</span>
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/23977852-2163-45d8-9836-068345c4a3aa.jpg" alt="Retinol Cream">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Контуринг Kiko</h3>
+                        <div class="product-rating">
+                            ★★★★☆ <span class="reviews-count">(189)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">11.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="face-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/37255c28-d0d5-4875-aba5-1fcbca3af2d4.jpg" alt="Niacinamide">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Тушь Loreal Parich</h3>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(421)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">10.500 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="face-product-card">
+                    <span class="product-badge badge-new">New</span>
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/ce63860d-5ee9-4be1-afde-c06736527fae.jpg" alt="Clay Mask">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Блеск Kiko</h3>
+                        <div class="product-rating">
+                            ★★★★☆ <span class="reviews-count">(156)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">8.900 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="face-product-card">
+                    <span class="product-badge badge-bestseller">Bestseller</span>
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/33c6791f-9ee0-45a1-9725-3b3ed399ebbb.jpg" alt="AHA BHA Peeling">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Румяна Chanel</h3>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(678)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">14.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="face-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/56120c84-96e0-4498-9f96-b08a341f56b2.jpg" alt="Eye Cream">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Помада Nars</h3>
+                        <div class="product-rating">
+                            ★★★★☆ <span class="reviews-count">(234)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">10.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="face-product-card">
+                    <span class="product-badge badge-organic">Organic</span>
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/3fb10d50-adbd-49c7-9d93-993d77c6d72a.jpg" alt="Micellar Water">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Карандаш для глаз</h3>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(512)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">4.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="face-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="product-image">
+                        <img src="img/df2b7d6f-6662-40e3-9755-3b2f467e650d.jpg" alt="SPF Sunscreen">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Гель для бровей</h3>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(389)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">7.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="img/Group 1.png" alt="Self Care Club">
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>УХОД ДЛЯ ЛИЦА</h4>
+                        <ul>
+                            <li><a href="#">Для проблемной</a></li>
+                            <li><a href="#">Для нормальной</a></li>
+                            <li><a href="#">Для сухой</a></li>
+                            <li><a href="#">Питание для губ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>УХОД ДЛЯ ТЕЛА</h4>
+                        <ul>
+                            <li><a href="#">Крема</a></li>
+                            <li><a href="#">Масла</a></li>
+                            <li><a href="#">Бальзамы</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>НАБОРЫ</h4>
+                        <ul>
+                            <li><a href="#">Для лица</a></li>
+                            <li><a href="#">Для тела</a></li>
+                            <li><a href="#">Для рук</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

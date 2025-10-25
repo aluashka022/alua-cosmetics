@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уход для тела - Self Care Club</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .body-care-hero {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .body-care-hero::before {
+            content: '🌿';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            top: -30px;
+            right: 10%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .body-care-hero h1 {
+            font-size: 48px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            animation: slideInLeft 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .body-care-hero p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .body-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .body-product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .body-product-card:hover {
+            transform: translateY(-15px) rotateZ(2deg);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.3);
+        }
+
+        .body-product-image {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+        }
+
+        .body-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .body-product-card:hover .body-product-image img {
+            transform: scale(1.15) rotate(3deg);
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .body-product-card:hover .product-overlay {
+            transform: translateY(0);
+        }
+
+        .product-overlay p {
+            color: white;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .body-product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .product-volume {
+            color: var(--text-light);
+            font-size: 12px;
+            margin: 8px 0;
+        }
+
+        .body-filter-section {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .body-filter-btn {
+            padding: 10px 25px;
+            margin: 5px;
+            background: white;
+            border: 2px solid #66BB6A;
+            border-radius: 20px;
+            color: #43A047;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .body-filter-btn:hover,
+        .body-filter-btn.active {
+            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .body-product-card {
+            animation: fadeInScale 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .body-product-card:nth-child(1) { animation-delay: 0.1s; }
+        .body-product-card:nth-child(2) { animation-delay: 0.15s; }
+        .body-product-card:nth-child(3) { animation-delay: 0.2s; }
+        .body-product-card:nth-child(4) { animation-delay: 0.25s; }
+        .body-product-card:nth-child(5) { animation-delay: 0.3s; }
+        .body-product-card:nth-child(6) { animation-delay: 0.35s; }
+        .body-product-card:nth-child(7) { animation-delay: 0.4s; }
+        .body-product-card:nth-child(8) { animation-delay: 0.45s; }
+        .body-product-card:nth-child(9) { animation-delay: 0.5s; }
+        .body-product-card:nth-child(10) { animation-delay: 0.55s; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="img/Group 1.png" alt="Self Care Club Logo">
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="face.html">Декоротивная Косметика</a></li>
+                    <li><a href="body.html" class="active">Уход для тела</a></li>
+                    <li><a href="sets.html">Наборы</a></li>
+                    <li><a href="index.html">Главная</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <button class="icon-btn search-btn">
+                        <span>🔍</span>
+                    </button>
+                    <button class="icon-btn account-btn">
+                        <span>👤</span>
+                    </button>
+                    <button class="icon-btn cart-btn">
+                        <span>🛒</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="body-care-hero">
+        <div class="container">
+            <h1>Уход для тела</h1>
+            <p>Побалуйте свою кожу натуральными средствами по уходу за телом. Роскошные текстуры, восхитительные ароматы и видимые результаты.</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="body-products-grid">
+                <div class="body-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="body-product-image">
+                        <img src="img/ed6cb430-5160-4f90-b759-acb9fefdc618.jpg" alt="Shea Butter Body Cream">
+                        <div class="product-overlay">
+                            <p>Глубокое увлажнение на 48 часов. Натуральное масло ши.</p>
+                        </div>
+                    </div>
+                    <div class="body-product-info">
+                        <span class="product-category">Масло</span>
+                        <h3 class="product-name">Shea Butter Cream</h3>
+                        <p class="product-volume">250 мл</p>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(412)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">9.000</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="body-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="body-product-image">
+                        <img src="img/c51effcd-4d0e-4e05-a791-527716b6317e.jpg" alt="Coconut Body Oil">
+                        <div class="product-overlay">
+                            <p>Питательное масло кокоса для шелковистой кожи.</p>
+                        </div>
+                    </div>
+                    <div class="body-product-info">
+                        <span class="product-category">Масло</span>
+                        <h3 class="product-name">Coconut Body Oil</h3>
+                        <p class="product-volume">150 мл</p>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(567)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">15.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="body-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="body-product-image">
+                        <img src="img/a39cd5bc-83b4-4d55-9cb2-364890cc625e.jpg" alt="Coffee Scrub">
+                        <div class="product-overlay">
+                            <p>Кофейный скраб для гладкости и упругости кожи.</p>
+                        </div>
+                    </div>
+                    <div class="body-product-info">
+                        <span class="product-category">Скраб</span>
+                        <h3 class="product-name">Coffee Body Scrub</h3>
+                        <p class="product-volume">200 гр</p>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(823)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">12.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="body-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="body-product-image">
+                        <img src="img/104abd8c-90a6-462a-a708-6e85bd87ba53.jpg" alt="Aloe Vera Lotion">
+                        <div class="product-overlay">
+                            <p>Успокаивающий лосьон с алоэ вера для чувствительной кожи.</p>
+                        </div>
+                    </div>
+                    <div class="body-product-info">
+                        <span class="product-category">Лосьон</span>
+                        <h3 class="product-name">Aloe Vera Lotion</h3>
+                        <p class="product-volume">300 мл</p>
+                        <div class="product-rating">
+                            ★★★★☆ <span class="reviews-count">(334)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">11.000 тг</p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="body-product-card">
+                    <button class="wishlist-btn">♡</button>
+                    <div class="body-product-image">
+                        <img src="img/f874529a-3beb-4978-8a81-93ec67f1a2dd.jpg" alt="Rose Body Butter">
+                        <div class="product-overlay">
+                            <p>Роскошное масло для тела с экстрактом розы.</p>
+                        </div>
+                    </div>
+                    <div class="body-product-info">
+                        <span class="product-category">Масло</span>
+                        <h3 class="product-name">Rose Body Butter</h3>
+                        <p class="product-volume">200 мл</p>
+                        <div class="product-rating">
+                            ★★★★★ <span class="reviews-count">(645)</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <p class="product-price">14.000 тг </p>
+                            <button class="add-to-cart">🛒</button>
+                        </div>
+                    </div>
+                </div>
+                    <button class="wishlist-btn">♡</button>
+                    
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="img/Group 1.png" alt="Self Care Club">
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>УХОД ДЛЯ ЛИЦА</h4>
+                        <ul>
+                            <li><a href="#">Для проблемной</a></li>
+                            <li><a href="#">Для нормальной</a></li>
+                            <li><a href="#">Для сухой</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>УХОД ДЛЯ ТЕЛА</h4>
+                        <ul>
+                            <li><a href="#">Крема</a></li>
+                            <li><a href="#">Масла</a></li>
+                            <li><a href="#">Скрабы</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>НАБОРЫ</h4>
+                        <ul>
+                            <li><a href="#">Для лица</a></li>
+                            <li><a href="#">Для тела</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
